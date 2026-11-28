@@ -1,0 +1,66 @@
+
+package com.spacestationescape;
+
+import java.util.ArrayList;
+import java.util.List;
+
+// Creates the Left room for each level of the game.
+public class LeftRoomFactory extends RoomFactory {
+
+    // Creates the correct Left room based on the level number.
+    @Override
+    public Room createRoom(int level) {
+
+        // Level 1: Left room contains the Fuse.
+        if (level == 1) {
+
+            List<Item> items = new ArrayList<>();
+            items.add(new Item("Fuse"));
+
+            return new Room(
+                    "Left",
+                    "A dark storage room. Search the shelves for a fuse.",
+                    items,
+                    null
+            );
+        }
+
+        // Level 2: Left room contains the first oxygen tank.
+        else if (level == 2) {
+
+            List<Item> items = new ArrayList<>();
+            items.add(new Item("Oxygen Tank - Left"));
+
+            return new Room(
+                    "Left",
+                    "A storage cabinet contains the first oxygen tank.",
+                    items,
+                    null
+            );
+        }
+
+        // Level 3: Left room contains a math puzzle.
+        else if (level == 3) {
+
+            List<Item> items = new ArrayList<>();
+
+            Puzzle puzzle = new Puzzle(
+                    "4 + 5 = ?",
+                    List.of("A) 7", "B) 9", "C) 11"),
+                    "B) 9"
+            );
+
+            return new Room(
+                    "Left",
+                    "Solve 4 + 5 = ? to collect the left engine part.",
+                    items,
+                    puzzle
+            );
+        }
+
+        // Prevents the creation of an invalid level.
+        else {
+            throw new IllegalArgumentException("Invalid level: " + level);
+        }
+    }
+}

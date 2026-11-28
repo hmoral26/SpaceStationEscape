@@ -1,0 +1,63 @@
+
+package com.spacestationescape;
+
+import java.util.ArrayList;
+import java.util.List;
+
+// Creates the Right room for each level of the game.
+public class RightRoomFactory extends RoomFactory {
+
+    // Creates the correct Right room based on the level number.
+    @Override
+    public Room createRoom(int level) {
+
+        // Level 1: Right room is an empty observation room.
+        if (level == 1) {
+
+            return new Room(
+                    "Right",
+                    "A quiet observation room. There are no useful items.",
+                    new ArrayList<>(),
+                    null
+            );
+        }
+
+        // Level 2: Right room contains the second oxygen tank.
+        else if (level == 2) {
+
+            List<Item> items = new ArrayList<>();
+            items.add(new Item("Oxygen Tank - Right"));
+
+            return new Room(
+                    "Right",
+                    "A supply rack contains the second oxygen tank.",
+                    items,
+                    null
+            );
+        }
+
+        // Level 3: Right room contains the second math puzzle.
+        else if (level == 3) {
+
+            List<Item> items = new ArrayList<>();
+
+            Puzzle puzzle = new Puzzle(
+                    "3 × 4 = ?",
+                    List.of("A) 10", "B) 12", "C) 14"),
+                    "B) 12"
+            );
+
+            return new Room(
+                    "Right",
+                    "Solve 3 × 4 = ? to collect the right engine part.",
+                    items,
+                    puzzle
+            );
+        }
+
+        // Prevents the creation of an invalid level.
+        else {
+            throw new IllegalArgumentException("Invalid level: " + level);
+        }
+    }
+}
