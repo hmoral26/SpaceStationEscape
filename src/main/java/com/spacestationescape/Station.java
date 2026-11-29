@@ -7,6 +7,17 @@ import java.util.List;
 // Controls the levels, rooms, player actions, and game progress.
 public class Station {
 
+    // Stores the opening story displayed when the game starts.
+    private static final String OPENING_STORY =
+            "WELCOME TO SPACE STATION ESCAPE!\n\n"
+                    + "You wake up alone on a damaged space station.\n\n"
+                    + "A message appears on a nearby monitor:\n"
+                    + "\"NASA left you here to prove your abilities. "
+                    + "Repair the systems and reach the escape pod "
+                    + "to earn your ticket to the Moon.\"\n\n"
+                    + "Your first mission: Find the Fuse and repair "
+                    + "the emergency door.";
+
     // Stores the current level and station state.
     private int currentLevel;
     private StationState currentState;
@@ -31,7 +42,9 @@ public class Station {
         observers = new ArrayList<>();
         finished = false;
         loadLevel(1);
-        lastMessage = "Welcome. Find the fuse.";
+
+        // Display the opening story when the game starts.
+        lastMessage = OPENING_STORY;
     }
 
     // Creates the rooms and state for the requested level.
@@ -181,8 +194,15 @@ public class Station {
             player.removeItem("Engine Part - Right");
 
             finished = true;
-            lastMessage = "You repaired the escape engine and "
-                    + "escaped the space station! You win!";
+
+            // Display the final message after the player escapes.
+            lastMessage = "CONGRATULATIONS!\n\n"
+                    + "You have proven your abilities and completed "
+                    + "Space Station Escape!\n\n"
+                    + "You repaired the station's systems and reached "
+                    + "the escape pod.\n\n"
+                    + "NASA has granted you your ticket to the Moon!\n\n"
+                    + "MISSION COMPLETE - YOU WIN!";
         }
 
         notifyObservers();
@@ -237,7 +257,18 @@ public class Station {
     // Builds the text displayed in the JavaFX TextArea.
     public String getScreenText() {
 
+        // Show only the congratulations message after winning.
+        if (finished) {
+            return lastMessage;
+        }
+
         StringBuilder text = new StringBuilder();
+
+        // Show the opening story before the Level 1 information.
+        if (OPENING_STORY.equals(lastMessage)) {
+            text.append(OPENING_STORY).append("\n\n");
+            text.append("------------------------------\n\n");
+        }
 
         // Display the level, station condition, and objective.
         text.append("Level: ").append(currentLevel).append("\n");
@@ -298,8 +329,11 @@ public class Station {
             text.append("Puzzle: ").append(puzzle.getQuestion()).append("\n\n");
         }
 
-        // Display the result of the most recent action.
-        text.append(lastMessage);
+        // Display the most recent action, except the opening story
+        // because it was already displayed at the top.
+        if (!OPENING_STORY.equals(lastMessage)) {
+            text.append(lastMessage);
+        }
 
         return text.toString();
     }
