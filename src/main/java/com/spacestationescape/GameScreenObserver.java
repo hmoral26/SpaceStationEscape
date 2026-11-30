@@ -2,6 +2,15 @@
 package com.spacestationescape;
 
 
+
+
+
+import javafx.scene.control.TextArea;
+import javafx.scene.control.Label;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Button;
+import java.util.List;
+
 /**
  * GameScreenObserver
  * Part of the Observer design pattern.
@@ -14,13 +23,6 @@ package com.spacestationescape;
  *
  * @author Hudson Miller
  */
-
-
-import javafx.scene.control.TextArea;
-import javafx.scene.control.Label;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Button;
-import java.util.List;
 
 // Updates the JavaFX screen whenever the game changes.
 public class GameScreenObserver implements GameObserver {

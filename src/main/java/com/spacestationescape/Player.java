@@ -1,6 +1,7 @@
 
 package com.spacestationescape;
-
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * Player
@@ -11,9 +12,6 @@ package com.spacestationescape;
  *
  * @author Hudson Miller
  */
-
-import java.util.List;
-import java.util.ArrayList;
 
 // Stores the player's current room and collected items.
 public class Player {
