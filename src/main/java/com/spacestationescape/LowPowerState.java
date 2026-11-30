@@ -1,7 +1,17 @@
 
 package com.spacestationescape;
 
-// Represents Level 2 when the station has low power.
+
+/**
+ * LowPowerState
+ * Part of the State design pattern.
+ * Represents Level 2 of the game.
+ * Checks whether the player has collected both
+ * oxygen tanks needed to repair the oxygen system.
+ *
+ * @author Hugo Moral
+ */
+
 public class LowPowerState implements StationState {
 
     // Returns the name of this station state.

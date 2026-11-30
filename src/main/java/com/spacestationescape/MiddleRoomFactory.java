@@ -3,7 +3,15 @@ package com.spacestationescape;
 
 import java.util.ArrayList;
 
-// Creates the Middle room for each level of the game.
+/**
+ * MiddleRoomFactory
+ * Part of the Factory Method design pattern.
+ * Creates the Middle room for each level.
+ * The Middle room is where the player uses collected
+ * items to repair systems and advance through the game.
+ *
+ * @author Hugo Moral
+ */
 public class MiddleRoomFactory extends RoomFactory {
 
     // Creates the correct Middle room based on the level number.
@@ -15,7 +23,7 @@ public class MiddleRoomFactory extends RoomFactory {
 
             return new Room(
                     "Middle",
-                    "The emergency door is locked. Find a fuse in the Left room, then use it here.",
+                    "The emergency door is locked. Search the Left or Right room for the Fuse, then return here to use it.",
                     new ArrayList<>(),
                     null
             );

@@ -1,7 +1,17 @@
 
 package com.spacestationescape;
 
-// Represents Level 3 when the station is in normal condition.
+
+/**
+ * NormalState
+ * Part of the State design pattern.
+ * Represents Level 3, the final level of the game.
+ * Checks whether the player has both engine parts
+ * needed to complete the escape.
+ *
+ * @author Hugo Moral
+ */
+
 public class NormalState implements StationState {
 
     // Returns the name of this station state.

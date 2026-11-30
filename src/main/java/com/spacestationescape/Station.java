@@ -4,7 +4,19 @@ package com.spacestationescape;
 import java.util.ArrayList;
 import java.util.List;
 
-// Controls the levels, rooms, player actions, and game progress.
+/**
+ * Station
+ * Main class responsible for controlling the game.
+ * Manages the levels, rooms, player actions, items,
+ * puzzles, and game completion.
+ *
+ * Uses the State pattern to check level requirements
+ * and Factory Method to create rooms.
+ * Acts as the subject in the Observer pattern,
+ * notifying observers whenever the game changes.
+ *
+ * @author Hugo Moral
+ */
 public class Station {
 
     // Stores the opening story displayed when the game starts.
@@ -86,7 +98,7 @@ public class Station {
         lastMessage = "Level " + level + " started.";
     }
 
-    // Moves the player to one of the three existing rooms.
+    // Moves the player between connected rooms.
     public void moveToRoom(String destination) {
 
         // Ignore actions after the player has escaped.
@@ -105,16 +117,41 @@ public class Station {
             nextRoom = rightRoom;
         }
 
+        // Get the room the player is currently visiting.
+        Room currentRoom = player.getCurrentRoom();
+
+        // Check whether the destination is valid.
         if (nextRoom == null) {
             lastMessage = "That room does not exist.";
-        } else if (player.getCurrentRoom() == nextRoom) {
-            lastMessage = "You are already in the " + destination + " room.";
-        } else {
-            player.setCurrentRoom(nextRoom);
-            lastMessage = "You moved to the " + destination + " room.";
         }
 
-        // Tell the Observer to update the screen.
+        // Prevent moving to the same room again.
+        else if (currentRoom == nextRoom) {
+            lastMessage = "You are already in the "
+                    + destination + " room.";
+        }
+
+        // NEW MOVEMENT RULE:
+        // The player cannot move directly between Left and Right.
+        // Every trip between the two side rooms must pass
+        // through the Middle room, regardless of the level.
+        else if (currentRoom != middleRoom
+                && nextRoom != middleRoom) {
+
+            lastMessage = "You must return to the Middle room "
+                    + "before entering the other side room.";
+        }
+
+        // Move the player if the rooms are connected.
+        else {
+            player.setCurrentRoom(nextRoom);
+
+            lastMessage = "You moved to the "
+                    + destination + " room.";
+        }
+
+        // Notify the Observer so the screen updates.
+        // This also happens when movement is not allowed.
         notifyObservers();
     }
 
@@ -272,13 +309,16 @@ public class Station {
 
         // Display the level, station condition, and objective.
         text.append("Level: ").append(currentLevel).append("\n");
-        text.append("Station Status: ").append(currentState.getName()).append("\n");
-        text.append("Objective: ").append(currentState.getObjective()).append("\n\n");
+        text.append("Station Status: ")
+                .append(currentState.getName()).append("\n");
+        text.append("Objective: ")
+                .append(currentState.getObjective()).append("\n\n");
 
         // Display the current room and its description.
         Room room = player.getCurrentRoom();
 
-        text.append("Current Room: ").append(room.getName()).append("\n");
+        text.append("Current Room: ")
+                .append(room.getName()).append("\n");
         text.append(room.getDescription()).append("\n\n");
 
         // Display items still available in the current room.
@@ -309,7 +349,6 @@ public class Station {
         if (inventory.isEmpty()) {
             text.append("Empty");
         } else {
-
             for (int i = 0; i < inventory.size(); i++) {
 
                 if (i > 0) {
@@ -326,7 +365,8 @@ public class Station {
         Puzzle puzzle = getCurrentPuzzle();
 
         if (puzzle != null) {
-            text.append("Puzzle: ").append(puzzle.getQuestion()).append("\n\n");
+            text.append("Puzzle: ")
+                    .append(puzzle.getQuestion()).append("\n\n");
         }
 
         // Display the most recent action, except the opening story

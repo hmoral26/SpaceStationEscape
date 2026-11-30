@@ -1,7 +1,16 @@
 
 package com.spacestationescape;
 
-// Represents an item the player can collect during the game.
+
+/**
+ * Item
+ * Represents an item that the player can collect.
+ * Stores the item's name so it can be identified
+ * in the player's inventory.
+ *
+ * @author Hugo Moral
+ */
+
 public class Item {
 
     // Stores the name of the item.

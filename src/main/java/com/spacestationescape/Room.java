@@ -3,7 +3,16 @@ package com.spacestationescape;
 
 import java.util.List;
 
-// Represents one room inside the space station.
+
+/**
+ * Room
+ * Represents a room inside the space station.
+ * Stores the room's name, description, available items,
+ * and an optional puzzle.
+ *
+ * @author Hugo Moral
+ */
+
 public class Room {
 
     // Stores the room's name and description.

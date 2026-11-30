@@ -1,7 +1,15 @@
 
 package com.spacestationescape;
 
-// Represents Level 1 when the station is in critical condition.
+/**
+ * CriticalState
+ * Part of the State design pattern.
+ * Represents Level 1 of the game.
+ * Checks whether the player has collected the Fuse
+ * needed to repair the emergency door.
+ *
+ * @author Hugo Moral
+ */
 public class CriticalState implements StationState {
 
     // Returns the name of this station state.
@@ -13,7 +21,7 @@ public class CriticalState implements StationState {
     // Returns the objective for Level 1.
     @Override
     public String getObjective() {
-        return "Find the Fuse in the Left room and use it in Middle.";
+        return "Search the side rooms for the Fuse, then use it in Middle.";
     }
 
     // Checks if the player has the Fuse needed to complete Level 1.

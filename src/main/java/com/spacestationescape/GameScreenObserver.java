@@ -1,6 +1,21 @@
 
 package com.spacestationescape;
 
+
+/**
+ * GameScreenObserver
+ * Part of the Observer design pattern.
+ * Implements the GameObserver interface.
+ *
+ * Receives notifications from Station and updates
+ * the JavaFX TextArea, Label, ChoiceBox, and buttons.
+ * Also enables or disables controls depending on
+ * the current puzzle and whether the game is finished.
+ *
+ * @author Hudson Miller
+ */
+
+
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Label;
 import javafx.scene.control.ChoiceBox;

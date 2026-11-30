@@ -4,7 +4,17 @@ package com.spacestationescape;
 import java.util.ArrayList;
 import java.util.List;
 
-// Creates the Right room for each level of the game.
+
+/**
+ * RightRoomFactory
+ * Part of the Factory Method design pattern.
+ * Creates the Right room for each level.
+ * Depending on the level, the room is empty,
+ * contains an oxygen tank, or contains a math puzzle.
+ *
+ * @author Hugo Moral
+ */
+
 public class RightRoomFactory extends RoomFactory {
 
     // Creates the correct Right room based on the level number.

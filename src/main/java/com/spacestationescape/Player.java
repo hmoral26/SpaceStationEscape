@@ -1,6 +1,17 @@
 
 package com.spacestationescape;
 
+
+/**
+ * Player
+ * Represents the player in Space Station Escape.
+ * Stores the player's current room and inventory.
+ * Provides methods for collecting, checking,
+ * and removing items during the game.
+ *
+ * @author Hudson Miller
+ */
+
 import java.util.List;
 import java.util.ArrayList;
 

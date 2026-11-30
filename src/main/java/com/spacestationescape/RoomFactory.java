@@ -1,7 +1,17 @@
 
 package com.spacestationescape;
 
-// Defines how rooms are created for each level.
+
+/**
+ * RoomFactory (Abstract Class)
+ * Part of the Factory Method design pattern.
+ * Defines the createRoom() method that concrete
+ * room factories must implement.
+ * Allows different rooms to be created for each level.
+ *
+ * @author Hugo Moral
+ */
+
 public abstract class RoomFactory {
 
     // Creates a room for the given level.

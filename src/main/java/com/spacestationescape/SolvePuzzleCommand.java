@@ -1,7 +1,17 @@
 
 package com.spacestationescape;
 
-// Command that sends a puzzle answer to the station.
+
+/**
+ * SolvePuzzleCommand
+ * Part of the Command design pattern.
+ * Implements the Command interface.
+ * Stores the player's selected puzzle answer
+ * and passes it to Station using solvePuzzle().
+ *
+ * @author Hudson Miller
+ */
+
 public class SolvePuzzleCommand implements Command {
 
     private final Station station;

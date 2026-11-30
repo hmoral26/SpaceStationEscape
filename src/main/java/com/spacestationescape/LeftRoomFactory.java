@@ -4,7 +4,17 @@ package com.spacestationescape;
 import java.util.ArrayList;
 import java.util.List;
 
-// Creates the Left room for each level of the game.
+
+/**
+ * LeftRoomFactory
+ * Part of the Factory Method design pattern.
+ * Creates the Left room for each level.
+ * Depending on the level, the room contains a Fuse,
+ * an oxygen tank, or a math puzzle.
+ *
+ * @author Hugo Moral
+ */
+
 public class LeftRoomFactory extends RoomFactory {
 
     // Creates the correct Left room based on the level number.
