@@ -5,6 +5,7 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -116,9 +117,38 @@ public class Game extends Application {
         searchButton.setOnAction(e ->
                 new SearchCommand(station).execute());
 
-        // Using items and advancing levels: run UseItemCommand.
-        useItemButton.setOnAction(e ->
-                new UseItemCommand(station).execute());
+        // Using items and advancing levels.
+        useItemButton.setOnAction(e -> {
+
+            // Run the Use Item command.
+            new UseItemCommand(station).execute();
+
+            // Show the rocket popup when the game is completed.
+            if (station.isFinished()) {
+
+                Alert winPopup = new Alert(Alert.AlertType.INFORMATION);
+
+                winPopup.initOwner(stage);
+
+                winPopup.setTitle("Space Station Escape");
+
+                winPopup.setHeaderText("MISSION COMPLETE!");
+
+                winPopup.setContentText(
+                        "Congratulations!\n\n"
+                                + "You repaired the space station and "
+                                + "earned your ticket to the Moon!"
+                );
+
+                // Display a large rocket in the popup.
+                Label rocket = new Label("🚀");
+                rocket.setStyle("-fx-font-size: 70px;");
+                winPopup.setGraphic(rocket);
+
+                // Display the popup and wait until it is closed.
+                winPopup.showAndWait();
+            }
+        });
 
         // Solving puzzles: send the selected ChoiceBox answer to Station.
         solveButton.setOnAction(e ->

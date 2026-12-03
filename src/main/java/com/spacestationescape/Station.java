@@ -98,7 +98,7 @@ public class Station {
         lastMessage = "Level " + level + " started.";
     }
 
-    // Room movement: allow travel only between connected rooms.
+    // Room movement: allow travel only between connected rooms. (left - middle - right)
     public void moveToRoom(String destination) {
 
         // Ignore actions after the player has escaped.
@@ -131,7 +131,7 @@ public class Station {
                     + destination + " room.";
         }
 
-        // Side-room movement: Left and Right are connected through Middle only.
+        // Side-room movement: Left and Right are connected through Middle only. ( left - middle - right)
         else if (currentRoom != middleRoom
                 && nextRoom != middleRoom) {
 
