@@ -1,6 +1,6 @@
 package com.spacestationescape;
 import java.util.List;
-import java.util.ArrayList;
+
 
 /**
  * Puzzle
@@ -8,7 +8,7 @@ import java.util.ArrayList;
  * @author Hudson Miller
  */
 public class Puzzle {
-    // Using final to make these three variables constant. Doesn't really seem necessary though?
+
     private final String question;
     private final String correctAnswer;
     private final List<String> choices;

@@ -26,7 +26,7 @@ The project demonstrates four design patterns:
 - **Command:** Handles player actions such as moving, searching, using items, and solving puzzles.
 - **Observer:** Updates the JavaFX interface when the game changes.
 
-## Requierments
+## ## Requirements
 
 - Java 21
 - JavaFX 21.0.2

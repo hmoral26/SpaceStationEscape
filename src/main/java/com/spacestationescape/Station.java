@@ -15,7 +15,7 @@ import java.util.List;
  * Acts as the subject in the Observer pattern,
  * notifying observers whenever the game changes.
  *
- * @author Hugo ad Hudson
+ * @author Hugo and Hudson
  */
 public class Station {
 
