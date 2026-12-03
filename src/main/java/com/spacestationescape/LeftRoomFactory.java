@@ -4,7 +4,6 @@ package com.spacestationescape;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * LeftRoomFactory
  * Part of the Factory Method design pattern.
@@ -14,14 +13,13 @@ import java.util.List;
  *
  * @author Hugo Moral
  */
-
 public class LeftRoomFactory extends RoomFactory {
 
     // Creates the correct Left room based on the level number.
     @Override
     public Room createRoom(int level) {
 
-        // Level 1: Left room contains the Fuse.
+        // Level 1: put the Fuse in the Left room so Search can collect it.
         if (level == 1) {
 
             List<Item> items = new ArrayList<>();
@@ -35,7 +33,7 @@ public class LeftRoomFactory extends RoomFactory {
             );
         }
 
-        // Level 2: Left room contains the first oxygen tank.
+        // Level 2: put the first oxygen tank in the Left room.
         else if (level == 2) {
 
             List<Item> items = new ArrayList<>();
@@ -49,11 +47,12 @@ public class LeftRoomFactory extends RoomFactory {
             );
         }
 
-        // Level 3: Left room contains a math puzzle.
+        // Level 3: attach a puzzle to the Left room instead of an item.
         else if (level == 3) {
 
             List<Item> items = new ArrayList<>();
 
+            // Station awards Engine Part - Left when this puzzle is solved.
             Puzzle puzzle = new Puzzle(
                     "4 + 5 = ?",
                     List.of("A) 7", "B) 9", "C) 11"),

@@ -24,9 +24,10 @@ public class CriticalState implements StationState {
         return "Search the side rooms for the Fuse, then use it in Middle.";
     }
 
-    // Checks if the player has the Fuse needed to complete Level 1.
+    // Level 1 requirement: the player must have the Fuse.
     @Override
     public boolean canComplete(Player player) {
         return player.hasItem("Fuse");
     }
 }
+

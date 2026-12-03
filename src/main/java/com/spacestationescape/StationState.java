@@ -1,7 +1,6 @@
 
 package com.spacestationescape;
 
-
 /**
  * StationState (Interface)
  * Part of the State design pattern.
@@ -11,7 +10,6 @@ package com.spacestationescape;
  *
  * @author Hugo Moral
  */
-
 public interface StationState {
 
     // Returns the name of the current station state.
@@ -20,6 +18,6 @@ public interface StationState {
     // Returns the objective the player must complete.
     String getObjective();
 
-    // Checks if the player has the items needed to finish the level.
+    // Level requirement: each State checks the player's inventory differently.
     boolean canComplete(Player player);
 }

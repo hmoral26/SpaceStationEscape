@@ -1,7 +1,6 @@
 
 package com.spacestationescape;
 
-
 /**
  * Item
  * Represents an item that the player can collect.
@@ -10,10 +9,9 @@ package com.spacestationescape;
  *
  * @author Hugo Moral
  */
-
 public class Item {
 
-    // Stores the name of the item.
+    // Inventory checks and item removal identify each item by its name.
     private final String name;
 
     // Creates a new item with the given name.

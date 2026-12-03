@@ -1,7 +1,6 @@
 
 package com.spacestationescape;
 
-
 /**
  * NormalState
  * Part of the State design pattern.
@@ -11,7 +10,6 @@ package com.spacestationescape;
  *
  * @author Hugo Moral
  */
-
 public class NormalState implements StationState {
 
     // Returns the name of this station state.
@@ -26,7 +24,7 @@ public class NormalState implements StationState {
         return "Solve the puzzles in Left and Right to collect both engine parts, then use them in Middle.";
     }
 
-    // Checks if the player has both engine parts needed to escape.
+    // Level 3 requirement: both engine parts are needed to escape.
     @Override
     public boolean canComplete(Player player) {
         return player.hasItem("Engine Part - Left")

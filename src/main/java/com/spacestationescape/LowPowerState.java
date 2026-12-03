@@ -1,7 +1,6 @@
 
 package com.spacestationescape;
 
-
 /**
  * LowPowerState
  * Part of the State design pattern.
@@ -11,7 +10,6 @@ package com.spacestationescape;
  *
  * @author Hugo Moral
  */
-
 public class LowPowerState implements StationState {
 
     // Returns the name of this station state.
@@ -26,7 +24,7 @@ public class LowPowerState implements StationState {
         return "Find both oxygen tanks in the Left and Right rooms and use them in Middle.";
     }
 
-    // Checks if the player has both oxygen tanks needed to complete Level 2.
+    // Level 2 requirement: both the Left and Right oxygen tanks are needed.
     @Override
     public boolean canComplete(Player player) {
         return player.hasItem("Oxygen Tank - Left")

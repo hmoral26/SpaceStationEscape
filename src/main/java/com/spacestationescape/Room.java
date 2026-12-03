@@ -3,7 +3,6 @@ package com.spacestationescape;
 
 import java.util.List;
 
-
 /**
  * Room
  * Represents a room inside the space station.
@@ -12,17 +11,16 @@ import java.util.List;
  *
  * @author Hugo Moral
  */
-
 public class Room {
 
     // Stores the room's name and description.
     private final String name;
     private final String description;
 
-    // Stores the items available in this room.
+    // Collectible items: Search removes items from this list when picked up.
     private final List<Item> items;
 
-    // Stores a puzzle, or null if the room has no puzzle.
+    // Optional puzzle: present in the side rooms during Level 3.
     private final Puzzle puzzle;
 
     // Creates a room with its description, items, and puzzle.
@@ -45,12 +43,12 @@ public class Room {
         return description;
     }
 
-    // Returns the items currently in this room.
+    // Search uses this list to find and remove available items.
     public List<Item> getItems() {
         return items;
     }
 
-    // Returns the room's puzzle, or null if there is none.
+    // Puzzle solving uses this to find the current room's puzzle.
     public Puzzle getPuzzle() {
         return puzzle;
     }

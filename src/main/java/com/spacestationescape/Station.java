@@ -49,7 +49,7 @@ public class Station {
     // Stores the observers that need to be updated.
     private final List<GameObserver> observers;
 
-    // Creates the station and starts the game at Level 1.
+    // Start at Level 1 and prepare the opening story.
     public Station() {
         observers = new ArrayList<>();
         finished = false;
@@ -59,7 +59,7 @@ public class Station {
         lastMessage = OPENING_STORY;
     }
 
-    // Creates the rooms and state for the requested level.
+    // Level setup: select the State and create three rooms for this level.
     public void loadLevel(int level) {
 
         // Our game only has three levels.
@@ -70,7 +70,7 @@ public class Station {
         currentLevel = level;
         finished = false;
 
-        // Choose the correct state for this level.
+        // Active State: choose the rules for Level 1, 2, or 3.
         if (level == 1) {
             currentState = new CriticalState();
         } else if (level == 2) {
@@ -79,7 +79,7 @@ public class Station {
             currentState = new NormalState();
         }
 
-        // Use Factory Method to create the three rooms.
+        // Room creation: factories build the three rooms once per level.
         RoomFactory leftFactory = new LeftRoomFactory();
         RoomFactory middleFactory = new MiddleRoomFactory();
         RoomFactory rightFactory = new RightRoomFactory();
@@ -88,7 +88,7 @@ public class Station {
         middleRoom = middleFactory.createRoom(level);
         rightRoom = rightFactory.createRoom(level);
 
-        // Create the player once, then reuse it in later levels.
+        // Player position: keep the same player and start each level in Middle.
         if (player == null) {
             player = new Player(middleRoom);
         } else {
@@ -98,7 +98,7 @@ public class Station {
         lastMessage = "Level " + level + " started.";
     }
 
-    // Moves the player between connected rooms.
+    // Room movement: allow travel only between connected rooms.
     public void moveToRoom(String destination) {
 
         // Ignore actions after the player has escaped.
@@ -108,7 +108,7 @@ public class Station {
 
         Room nextRoom = null;
 
-        // Find the requested room without creating a new one.
+        // Use an existing room instead of making a new room on every move.
         if ("Left".equals(destination)) {
             nextRoom = leftRoom;
         } else if ("Middle".equals(destination)) {
@@ -131,10 +131,7 @@ public class Station {
                     + destination + " room.";
         }
 
-        // NEW MOVEMENT RULE:
-        // The player cannot move directly between Left and Right.
-        // Every trip between the two side rooms must pass
-        // through the Middle room, regardless of the level.
+        // Side-room movement: Left and Right are connected through Middle only.
         else if (currentRoom != middleRoom
                 && nextRoom != middleRoom) {
 
@@ -142,7 +139,7 @@ public class Station {
                     + "before entering the other side room.";
         }
 
-        // Move the player if the rooms are connected.
+        // Change the current room only when the move is allowed.
         else {
             player.setCurrentRoom(nextRoom);
 
@@ -155,7 +152,7 @@ public class Station {
         notifyObservers();
     }
 
-    // Searches the current room for an item or an unsolved puzzle.
+    // Room search: collect an item or tell the player about a puzzle.
     public void searchRoom() {
 
         if (finished) {
@@ -165,7 +162,7 @@ public class Station {
         Room room = player.getCurrentRoom();
         List<Item> items = room.getItems();
 
-        // Collect the first available item.
+        // Picking up an item: remove it from the room and add it to inventory.
         if (!items.isEmpty()) {
             Item item = items.remove(0);
             player.addItem(item);
@@ -173,7 +170,7 @@ public class Station {
             lastMessage = "Found: " + item.getName() + ".";
         }
 
-        // Tell the player to solve an unsolved puzzle.
+        // Puzzle room: a search reveals that a puzzle still needs solving.
         else if (room.getPuzzle() != null
                 && !room.getPuzzle().isSolved()) {
 
@@ -181,7 +178,7 @@ public class Station {
                     + "Select an answer and click Solve Puzzle.";
         }
 
-        // Nothing left in the room.
+        // Empty room: searching again cannot recreate a collected item.
         else {
             lastMessage = "Nothing left to collect.";
         }
@@ -189,7 +186,7 @@ public class Station {
         notifyObservers();
     }
 
-    // Uses the required items to complete the current level.
+    // Item use and level progression: complete the current repair in Middle.
     public void useItems() {
 
         if (finished) {
@@ -201,12 +198,12 @@ public class Station {
             lastMessage = "You must return to Middle to use the items.";
         }
 
-        // Ask the current State if the player has the required items.
+        // The active State checks the inventory for this level's requirements.
         else if (!currentState.canComplete(player)) {
             lastMessage = "You do not have all the required items yet.";
         }
 
-        // Complete Level 1 and start Level 2.
+        // Level 1: consume the Fuse, then load Level 2.
         else if (currentLevel == 1) {
             player.removeItem("Fuse");
             loadLevel(2);
@@ -215,7 +212,7 @@ public class Station {
                     + "Level 2 has started.";
         }
 
-        // Complete Level 2 and start Level 3.
+        // Level 2: consume both oxygen tanks, then load Level 3.
         else if (currentLevel == 2) {
             player.removeItem("Oxygen Tank - Left");
             player.removeItem("Oxygen Tank - Right");
@@ -225,7 +222,7 @@ public class Station {
                     + "Level 3 has started.";
         }
 
-        // Complete Level 3 and win the game.
+        // Level 3: consume both engine parts and finish the game.
         else if (currentLevel == 3) {
             player.removeItem("Engine Part - Left");
             player.removeItem("Engine Part - Right");
@@ -245,7 +242,7 @@ public class Station {
         notifyObservers();
     }
 
-    // Checks the player's answer to the current room's puzzle.
+    // Puzzle solving: check the answer and award the correct engine part.
     public void solvePuzzle(String answer) {
 
         if (finished) {
@@ -270,10 +267,10 @@ public class Station {
             lastMessage = "Select an answer first.";
         }
 
-        // Check whether the answer is correct.
+        // Puzzle.trySolve() checks the answer and marks the puzzle solved.
         else if (puzzle.trySolve(answer)) {
 
-            // Award the engine part for the correct room.
+            // Give an engine part based on which side room has the puzzle.
             if (currentLevel == 3 && room == leftRoom) {
                 player.addItem(new Item("Engine Part - Left"));
                 lastMessage = "Correct! You collected Engine Part - Left.";
@@ -291,10 +288,10 @@ public class Station {
         notifyObservers();
     }
 
-    // Builds the text displayed in the JavaFX TextArea.
+    // Screen text: combine the level, room, inventory, puzzle, and last message.
     public String getScreenText() {
 
-        // Show only the congratulations message after winning.
+        // Victory screen: show the final message instead of the normal room view.
         if (finished) {
             return lastMessage;
         }
@@ -321,7 +318,7 @@ public class Station {
                 .append(room.getName()).append("\n");
         text.append(room.getDescription()).append("\n\n");
 
-        // Display items still available in the current room.
+        // Room items: this list gets smaller when the player collects an item.
         text.append("Room Items: ");
 
         List<Item> remainingItems = room.getItems();
@@ -341,7 +338,7 @@ public class Station {
 
         text.append("\n\n");
 
-        // Display the player's inventory.
+        // Inventory: display all items currently held by the player.
         text.append("Inventory: ");
 
         List<Item> inventory = player.getInventory();
@@ -361,7 +358,7 @@ public class Station {
 
         text.append("\n\n");
 
-        // Show a puzzle question if one is available.
+        // Puzzle text: show the question only when the puzzle is available.
         Puzzle puzzle = getCurrentPuzzle();
 
         if (puzzle != null) {
@@ -378,7 +375,7 @@ public class Station {
         return text.toString();
     }
 
-    // Returns the current room's puzzle if it has not been solved.
+    // Puzzle availability: only unsolved Level 3 puzzles can be answered.
     public Puzzle getCurrentPuzzle() {
 
         if (currentLevel != 3 || finished) {
@@ -409,14 +406,14 @@ public class Station {
         return finished;
     }
 
-    // Registers an Observer to receive game updates.
+    // Observer registration: keep track of the screen that needs updates.
     public void addObserver(GameObserver observer) {
         if (observer != null && !observers.contains(observer)) {
             observers.add(observer);
         }
     }
 
-    // Notifies all registered observers after a player action.
+    // Screen refresh: notify the Observer after the game data changes.
     public void notifyObservers() {
         for (GameObserver observer : observers) {
             observer.update();

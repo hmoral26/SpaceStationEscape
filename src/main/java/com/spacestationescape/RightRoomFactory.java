@@ -4,7 +4,6 @@ package com.spacestationescape;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * RightRoomFactory
  * Part of the Factory Method design pattern.
@@ -14,14 +13,13 @@ import java.util.List;
  *
  * @author Hugo Moral
  */
-
 public class RightRoomFactory extends RoomFactory {
 
     // Creates the correct Right room based on the level number.
     @Override
     public Room createRoom(int level) {
 
-        // Level 1: Right room is an empty observation room.
+        // Level 1: an empty room with nothing to collect.
         if (level == 1) {
 
             return new Room(
@@ -32,7 +30,7 @@ public class RightRoomFactory extends RoomFactory {
             );
         }
 
-        // Level 2: Right room contains the second oxygen tank.
+        // Level 2: put the second oxygen tank in the Right room.
         else if (level == 2) {
 
             List<Item> items = new ArrayList<>();
@@ -46,11 +44,12 @@ public class RightRoomFactory extends RoomFactory {
             );
         }
 
-        // Level 3: Right room contains the second math puzzle.
+        // Level 3: attach the other puzzle to the Right room.
         else if (level == 3) {
 
             List<Item> items = new ArrayList<>();
 
+            // Station awards Engine Part - Right when this puzzle is solved.
             Puzzle puzzle = new Puzzle(
                     "3 × 4 = ?",
                     List.of("A) 10", "B) 12", "C) 14"),

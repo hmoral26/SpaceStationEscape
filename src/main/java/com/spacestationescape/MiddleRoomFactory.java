@@ -14,11 +14,11 @@ import java.util.ArrayList;
  */
 public class MiddleRoomFactory extends RoomFactory {
 
-    // Creates the correct Middle room based on the level number.
+    // Create the repair room for the current level; no collectible items here.
     @Override
     public Room createRoom(int level) {
 
-        // Level 1: Middle room contains the locked door.
+        // Level 1: the emergency door is repaired here using the Fuse.
         if (level == 1) {
 
             return new Room(
@@ -29,7 +29,7 @@ public class MiddleRoomFactory extends RoomFactory {
             );
         }
 
-        // Level 2: Middle room contains the oxygen system repair.
+        // Level 2: the two oxygen tanks are used here.
         else if (level == 2) {
 
             return new Room(
@@ -40,7 +40,7 @@ public class MiddleRoomFactory extends RoomFactory {
             );
         }
 
-        // Level 3: Middle room contains the escape engine repair.
+        // Level 3: both engine parts are used here to finish the game.
         else if (level == 3) {
 
             return new Room(

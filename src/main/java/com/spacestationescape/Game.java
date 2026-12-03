@@ -33,14 +33,14 @@ import java.util.List;
 // Creates the JavaFX interface for Space Station Escape.
 public class Game extends Application {
 
-    // Creates the game window, controls, and layout.
+    // Start the game and build the single JavaFX screen.
     @Override
     public void start(Stage stage) {
 
-        // Create the station that controls the game.
+        // Game model: Station owns the levels, rooms, player, and rules.
         Station station = new Station();
 
-        // Create the label that displays the current level.
+        // Level label: updated whenever the game changes.
         Label levelLabel = new Label();
 
         // Center the level label and make it easier to read.
@@ -50,7 +50,7 @@ public class Game extends Application {
                 "-fx-font-size: 21px; -fx-font-weight: bold;"
         );
 
-        // Create the main area for the story and game information.
+        // Story area: shows the objective, room, inventory, and messages.
         TextArea storyArea = new TextArea();
 
         // The player can read the text but cannot edit it.
@@ -60,7 +60,7 @@ public class Game extends Application {
         // Make the story text easier to read.
         storyArea.setStyle("-fx-font-size: 15px;");
 
-        // Create the box for selecting puzzle answers.
+        // Puzzle answers: the Observer fills this box when a puzzle is available.
         ChoiceBox<String> answerBox = new ChoiceBox<>();
 
         // Give the answer box a consistent size.
@@ -102,7 +102,7 @@ public class Game extends Application {
             button.setStyle("-fx-font-size: 14px;");
         }
 
-        // Connect each movement button to the Command pattern.
+        // Room movement: send Left, Middle, or Right through MoveCommand.
         moveLeftButton.setOnAction(e ->
                 new MoveCommand(station, "Left").execute());
 
@@ -112,15 +112,15 @@ public class Game extends Application {
         moveRightButton.setOnAction(e ->
                 new MoveCommand(station, "Right").execute());
 
-        // Connect the Search button to its Command.
+        // Searching and item collection: run SearchCommand.
         searchButton.setOnAction(e ->
                 new SearchCommand(station).execute());
 
-        // Connect the Use Item button to its Command.
+        // Using items and advancing levels: run UseItemCommand.
         useItemButton.setOnAction(e ->
                 new UseItemCommand(station).execute());
 
-        // Send the selected puzzle answer to its Command.
+        // Solving puzzles: send the selected ChoiceBox answer to Station.
         solveButton.setOnAction(e ->
                 new SolvePuzzleCommand(
                         station,
@@ -213,7 +213,7 @@ public class Game extends Application {
         // Give the outer window a light background.
         root.setStyle("-fx-background-color: #eef2f7;");
 
-        // Create the Observer that updates the game screen.
+        // Screen updates: the Observer reads Station and refreshes the controls.
         GameScreenObserver screenObserver =
                 new GameScreenObserver(
                         station,
@@ -224,10 +224,10 @@ public class Game extends Application {
                         allButtons
                 );
 
-        // Register the Observer with the station.
+        // Register the screen so it receives updates after player actions.
         station.addObserver(screenObserver);
 
-        // Show the starting level and introduction.
+        // Show the opening story before the player clicks anything.
         screenObserver.update();
 
         // Create the game scene.
@@ -243,7 +243,7 @@ public class Game extends Application {
         stage.show();
     }
 
-    // Starts the JavaFX application.
+    // Program entry point: JavaFX calls start(Stage) after launch().
     public static void main(String[] args) {
         launch(args);
     }
