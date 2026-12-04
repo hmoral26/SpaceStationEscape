@@ -59,6 +59,15 @@ public class Station {
         lastMessage = OPENING_STORY;
     }
 
+    /**
+     * SUPER HUDSON COMMENT x3
+     * Sneaking in to add a getter for player to be used in GameScreenObserver
+     * @return
+     */
+    public Player getPlayer() {
+        return player;
+    }
+
     // Level setup: select the State and create three rooms for this level.
     public void loadLevel(int level) {
 

@@ -78,7 +78,7 @@ public class Game extends Application {
         Button moveRightButton = new Button("Move Right");
 
         // Create the three action buttons.
-        Button searchButton = new Button("Search");
+        Button searchButton = new Button("Collect Item");
         Button useItemButton = new Button("Use Item");
         Button solveButton = new Button("Solve Puzzle");
 
@@ -251,6 +251,8 @@ public class Game extends Application {
                         levelLabel,
                         answerBox,
                         solveButton,
+                        searchButton,
+                        useItemButton,
                         allButtons
                 );
 

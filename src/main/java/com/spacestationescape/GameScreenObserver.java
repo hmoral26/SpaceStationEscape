@@ -27,11 +27,14 @@ import java.util.List;
 // Updates the JavaFX screen whenever the game changes.
 public class GameScreenObserver implements GameObserver {
 
+    private final Player player;
     private final Station station;
     private final TextArea storyArea;
     private final Label levelLabel;
     private final ChoiceBox<String> answerBox;
     private final Button solveButton;
+    private final Button searchButton;
+    private final Button useButton;
     private final List<Button> allButtons;
 
     // Receives the station and the controls to update.
@@ -41,6 +44,8 @@ public class GameScreenObserver implements GameObserver {
             Label levelLabel,
             ChoiceBox<String> answerBox,
             Button solveButton,
+            Button searchButton,
+            Button useButton,
             List<Button> allButtons) {
 
         this.station = station;
@@ -48,7 +53,10 @@ public class GameScreenObserver implements GameObserver {
         this.levelLabel = levelLabel;
         this.answerBox = answerBox;
         this.solveButton = solveButton;
+        this.searchButton = searchButton;
+        this.useButton = useButton;
         this.allButtons = allButtons;
+        player = station.getPlayer();
     }
 
     // Refreshes the game screen after a player action.
@@ -65,10 +73,33 @@ public class GameScreenObserver implements GameObserver {
 
         // Get the current puzzle, if one exists.
         Puzzle puzzle = station.getCurrentPuzzle();
+        Room currentRoom = player.getCurrentRoom();
 
         // Remove old puzzle answers.
         answerBox.getItems().clear();
         answerBox.getSelectionModel().clearSelection();
+
+        /**
+         * SUPER HUDSON COMMENT
+         * If the room is not the middle room AND player does not have an item,
+         * disable the use item button.
+         */
+        if (currentRoom.getName().equals("Middle") && !(player.getInventory().isEmpty())) {
+            useButton.setDisable(false);
+        }
+        else {
+            useButton.setDisable(true);
+        }
+        /**
+         * SUPER HUDSON COMMENT x2
+         * If the room does not contain an item, disable the collect item button.
+         */
+        if (currentRoom.getItems().isEmpty()) {
+            searchButton.setDisable(true);
+        }
+        else {
+            searchButton.setDisable(false);
+        }
 
         // Enable puzzle controls when a puzzle is available.
         if (puzzle != null && !station.isFinished()) {
