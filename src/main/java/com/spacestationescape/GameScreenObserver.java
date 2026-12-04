@@ -84,22 +84,18 @@ public class GameScreenObserver implements GameObserver {
          * If the room is not the middle room AND player does not have an item,
          * disable the use item button.
          */
-        if (currentRoom.getName().equals("Middle") && !(player.getInventory().isEmpty())) {
-            useButton.setDisable(false);
-        }
-        else {
-            useButton.setDisable(true);
-        }
+
+        // Enable Use Item only when the current repair can be completed.
+        useButton.setDisable(!station.canUseItems());
+
         /**
          * SUPER HUDSON COMMENT x2
          * If the room does not contain an item, disable the collect item button.
          */
-        if (currentRoom.getItems().isEmpty()) {
-            searchButton.setDisable(true);
-        }
-        else {
-            searchButton.setDisable(false);
-        }
+
+        // Disable Collect Item when the current room has no items.
+        searchButton.setDisable(currentRoom.getItems().isEmpty());
+
 
         // Enable puzzle controls when a puzzle is available.
         if (puzzle != null && !station.isFinished()) {

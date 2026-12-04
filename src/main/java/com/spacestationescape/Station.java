@@ -64,9 +64,19 @@ public class Station {
      * Sneaking in to add a getter for player to be used in GameScreenObserver
      * @return
      */
+
+    // Returns the player so the screen can access room and inventory data.
     public Player getPlayer() {
         return player;
     }
+
+    // Checks if the player can complete the current repair.
+    public boolean canUseItems() {
+        return !finished
+                && player.getCurrentRoom() == middleRoom
+                && currentState.canComplete(player);
+    }
+
 
     // Level setup: select the State and create three rooms for this level.
     public void loadLevel(int level) {
